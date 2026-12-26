@@ -1,0 +1,125 @@
+@import '@fontsource-variable/special-gothic/index.css';
+@import '@fontsource/special-gothic-expanded-one/index.css';
+@import 'tailwindcss' source('../');
+
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+body {
+  @apply m-0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+:root {
+  --font-body: 'Special Gothic Variable', 'Helvetica Neue', sans-serif;
+  --font-heading: 'Special Gothic Expanded One', 'Arial Black', sans-serif;
+  --content-width: 76rem;
+  --reading-width: 41rem;
+
+  /* Kühles Grau als Papier, Petrol als Tinte, Zinnober als einziger Akzent. */
+  --background: #e4eaec;
+  --foreground: #10282f;
+  --card: #f3f6f7;
+  --card-foreground: #10282f;
+  --popover: #f3f6f7;
+  --popover-foreground: #10282f;
+  --primary: #c62d16;
+  --primary-foreground: #ffffff;
+  --secondary: #cfdade;
+  --secondary-foreground: #10282f;
+  --muted: #d8e1e4;
+  --muted-foreground: #48616a;
+  --accent: #cfdade;
+  --accent-foreground: #10282f;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #b9c8cd;
+  --input: #8ea4ab;
+  --ring: #c62d16;
+  --deep: #11323b;
+  --deep-foreground: #eaf1f3;
+  --deep-muted: #a9c3ca;
+  --radius: 0rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --container-content: var(--content-width);
+  --container-reading: var(--reading-width);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-deep-muted: var(--deep-muted);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@utility disc-spin {
+  animation: disc-spin 4s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes disc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
